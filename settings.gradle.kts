@@ -1,1 +1,1 @@
-rootProject.name = "retrieval-augmented-generation-demo"
+rootProject.name = "spring-rag-demo"
