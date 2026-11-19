@@ -17,10 +17,6 @@ ktlint {
     enableExperimentalRules.set(true)
 }
 
-tasks.test {
-    dependsOn(tasks.named("ktlintCheck"))
-}
-
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
@@ -31,10 +27,18 @@ repositories {
     mavenCentral()
 }
 
-extra["springAiVersion"] = "2.0.1"
+extra["springAiVersion"] = "2.0.2"
+// Fixes security vulnerability CVE-2026-110879
+ext["jackson.version"] = "3.1.8"
+// Fixes security vulnerability CVE-2026-107314
+ext["postgresql.version"] = "42.7.14"
+// Fixes security vulnerability WS-2026-0188
+ext["logback.version"] = "1.6.7"
+// Fixes security vulnerability CVE-2026-93488
+ext["netty.version"] = "4.2.21.Final"
 
 dependencies {
-    implementation(platform("org.springframework.ai:spring-ai-bom:2.0.1"))
+    implementation(platform("org.springframework.ai:spring-ai-bom:2.0.2"))
 
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
@@ -63,5 +67,9 @@ kotlin {
 }
 
 tasks.withType<Test> {
+    dependsOn(tasks.named("ktlintCheck"))
     useJUnitPlatform()
+    testLogging {
+        events("passed", "skipped", "failed")
+    }
 }
