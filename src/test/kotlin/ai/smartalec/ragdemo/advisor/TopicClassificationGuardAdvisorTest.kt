@@ -99,7 +99,7 @@ internal class TopicClassificationGuardAdvisorTest {
 
     @Test
     internal fun testMissingQueryThrow() {
-        val subject = TopicClassificationGuardAdvisor(mockk())
+        val subject = TopicClassificationGuardAdvisor(vectorStore = mockk())
         val mockUserMessage = mockk<UserMessage>()
         every { mockUserMessage.text } returns null
         val mockPrompt = mockk<Prompt>()
@@ -119,5 +119,11 @@ internal class TopicClassificationGuardAdvisorTest {
     internal fun testGetName() {
         val subject = TopicClassificationGuardAdvisor(vectorStore = mockk())
         assertEquals("TopicClassificationGuardAdvisor", subject.getName())
+    }
+
+    @Test
+    internal fun testGetOrder() {
+        val subject = TopicClassificationGuardAdvisor(vectorStore = mockk())
+        assertEquals(DEFAULT_ORDER, subject.getOrder())
     }
 }

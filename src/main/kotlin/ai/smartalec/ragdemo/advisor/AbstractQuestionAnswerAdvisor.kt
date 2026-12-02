@@ -11,7 +11,7 @@ import org.springframework.ai.chat.prompt.PromptTemplate
 import org.springframework.ai.document.Document
 import java.util.stream.Collectors
 
-private const val DEFAULT_ORDER = 0
+const val DEFAULT_ORDER = 0
 private val DEFAULT_PROMPT_TEMPLATE =
     PromptTemplate(
         """
