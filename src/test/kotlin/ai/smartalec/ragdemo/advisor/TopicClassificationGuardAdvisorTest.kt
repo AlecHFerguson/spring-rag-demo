@@ -1,6 +1,8 @@
 package ai.smartalec.ragdemo.advisor
 
 import ai.smartalec.ragdemo.model.dto.MarkdownLoadResponse
+import ai.smartalec.ragdemo.model.exception.MISSING_PROMPT_EXCEPTION_MESSAGE
+import ai.smartalec.ragdemo.model.exception.MissingPromptException
 import ai.smartalec.ragdemo.model.exception.OFF_TOPIC_EXCEPTION_MESSAGE
 import ai.smartalec.ragdemo.model.exception.OffTopicQueryException
 import io.mockk.every
@@ -11,6 +13,7 @@ import org.springframework.ai.chat.client.ChatClientRequest
 import org.springframework.ai.chat.client.ChatClientResponse
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor.RETRIEVED_DOCUMENTS
 import org.springframework.ai.chat.messages.AssistantMessage
+import org.springframework.ai.chat.messages.UserMessage
 import org.springframework.ai.chat.model.ChatResponse
 import org.springframework.ai.chat.model.Generation
 import org.springframework.ai.chat.prompt.Prompt
@@ -86,12 +89,30 @@ internal class TopicClassificationGuardAdvisorTest {
         every { vectorStore.similaritySearch(any<SearchRequest>()) } returns emptyList()
         val subject = TopicClassificationGuardAdvisor(vectorStore)
 
-        val chatClientRequest = ChatClientRequest(Prompt("Run some query"), mapOf<String, Any>())
+        val chatClientRequest = ChatClientRequest(Prompt("Run some query"), mapOf())
         val thrownException =
             assertThrows<OffTopicQueryException>("Expected exception") {
                 subject.before(chatClientRequest, mockk())
             }
         assertEquals(OFF_TOPIC_EXCEPTION_MESSAGE, thrownException.message)
+    }
+
+    @Test
+    internal fun testMissingQueryThrow() {
+        val subject = TopicClassificationGuardAdvisor(mockk())
+        val mockUserMessage = mockk<UserMessage>()
+        every { mockUserMessage.text } returns null
+        val mockPrompt = mockk<Prompt>()
+        every { mockPrompt.userMessage } returns mockUserMessage
+        val emptyPromptRequest = mockk<ChatClientRequest>()
+        every { emptyPromptRequest.prompt } returns mockPrompt
+
+        val thrownException =
+            assertThrows<MissingPromptException> {
+                subject.before(emptyPromptRequest, mockk())
+            }
+
+        assertEquals(MISSING_PROMPT_EXCEPTION_MESSAGE, thrownException.message)
     }
 
     @Test
