@@ -1,4 +1,4 @@
-package ai.smartalec.ragdemo.beans
+package ai.smartalec.ragdemo.service
 
 import ai.smartalec.ragdemo.appconfig.AppPropertiesLoader
 import ai.smartalec.ragdemo.model.Constants.MARKDOWN_SUFFIX
