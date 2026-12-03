@@ -1,4 +1,4 @@
-package ai.smartalec.ragdemo.scripts
+package ai.smartalec.rag
 
 import io.xberg.htmltomarkdown.HtmlToMarkdown
 import org.jsoup.Jsoup
