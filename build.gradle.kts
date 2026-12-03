@@ -61,6 +61,18 @@ dependencies {
         testImplementation("org.objenesis:objenesis:3.6") {
             because("Fixes security vulnerability CVE-2026-116486")
         }
+        implementation("com.fasterxml.jackson.core:jackson-databind") {
+            version {
+                strictly("2.22.4")
+            }
+            because("html-to-markdown requires the old Jackson, not the new one")
+        }
+        implementation("com.fasterxml.jackson.datatype:jackson-datatype-jdk8") {
+            version {
+                strictly("2.22.4")
+            }
+            because("html-to-markdown requires the old Jackson, not the new one")
+        }
     }
 }
 

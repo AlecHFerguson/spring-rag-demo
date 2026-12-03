@@ -8,7 +8,6 @@ import java.io.File
 private const val BASE_URL = "https://training.caltopo.com"
 const val OUTPUT_DIRECTORY = "/Users/alecferguson/scratch/caltopo-help"
 
-// TODO: md
 const val MARKDOWN_SUFFIX = "md"
 
 private val pipeRegexp = Regex("[|]")
