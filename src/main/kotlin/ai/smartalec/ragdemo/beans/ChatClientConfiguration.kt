@@ -1,6 +1,7 @@
 package ai.smartalec.ragdemo.beans
 
 import ai.smartalec.ragdemo.advisor.TopicClassificationGuardAdvisor
+import ai.smartalec.ragdemo.appconfig.AppPropertiesLoader
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor
 import org.springframework.ai.chat.memory.ChatMemory
@@ -14,6 +15,7 @@ import org.springframework.context.annotation.Configuration
 class ChatClientConfiguration(
     private val vectorStore: VectorStore,
     private val chatMemory: ChatMemory,
+    private val propertiesLoader: AppPropertiesLoader,
 ) {
     @Bean
     fun chatClient(
@@ -22,7 +24,7 @@ class ChatClientConfiguration(
         ChatClient
             .builder(chatModel)
             .defaultAdvisors(
-                TopicClassificationGuardAdvisor(vectorStore = vectorStore),
+                TopicClassificationGuardAdvisor(vectorStore = vectorStore, similarityThreshold = propertiesLoader.similarityThreshold),
                 MessageChatMemoryAdvisor.builder(chatMemory).order(10).build(),
             ).build()
 }

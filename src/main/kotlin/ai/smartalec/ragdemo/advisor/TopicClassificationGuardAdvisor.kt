@@ -5,11 +5,9 @@ import org.springframework.ai.document.Document
 import org.springframework.ai.vectorstore.SearchRequest
 import org.springframework.ai.vectorstore.VectorStore
 
-private const val DEFAULT_SIMILARITY_THRESHOLD = 0.35
-
 class TopicClassificationGuardAdvisor(
     private val vectorStore: VectorStore,
-    private val similarityThreshold: Double = DEFAULT_SIMILARITY_THRESHOLD,
+    private val similarityThreshold: Double,
 ) : AbstractQuestionAnswerAdvisor() {
     private val name = this::class.simpleName!!
 
